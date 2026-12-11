@@ -56,3 +56,14 @@ npm run pack
 ```
 
 生成 `dist/jwt-decoder-<版本>.zip`（版本号取自 `manifest.json`）。压缩包根目录就是扩展文件，可直接上传 Chrome Web Store；测试、工具脚本、截图和文档不会进包。
+
+## 自动发布 Release
+
+推送 `v<版本>` 标签即自动发布（如 `v1.0.0`）：
+
+```bash
+git tag v1.0.0
+git push origin v1.0.0
+```
+
+流程见 [.github/workflows/release.yml](.github/workflows/release.yml)：先校验标签版本与 `manifest.json` 一致，再跑单测、打包 zip，最后用 `gh release create` 生成带 zip 附件的 Release。需要先在 GitHub 上创建仓库并配置 remote。

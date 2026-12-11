@@ -1,0 +1,45 @@
+name: 发布 Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: 校验 tag 与 manifest 版本一致
+        run: |
+          VERSION=$(node -p "JSON.parse(require('fs').readFileSync('manifest.json','utf8')).version")
+          TAG="${GITHUB_REF_NAME#v}"
+          if [ "$VERSION" != "$TAG" ]; then
+            echo "版本不一致：manifest.json 是 $VERSION，tag 是 $TAG"
+            exit 1
+          fi
+          echo "版本一致：$VERSION"
+
+      - name: 单元测试
+        run: node test/jwt.test.mjs
+
+      - name: 打包扩展
+        run: node tools/pack.mjs
+
+      - name: 发布 Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="${GITHUB_REF_NAME}"
+          gh release create "$TAG" dist/*.zip \
+            --title "JWT 解析器 ${TAG}" \
+            --generate-notes \
+            --verify-tag
