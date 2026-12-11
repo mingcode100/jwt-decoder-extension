@@ -1,0 +1,12 @@
+{
+  "name": "jwt-decoder-extension",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Chrome 扩展：本地解析 JWT，不上传任何数据",
+  "scripts": {
+    "test": "node test/jwt.test.mjs",
+    "verify": "node tools/verify-popup.mjs",
+    "pack": "node tools/pack.mjs"
+  }
+}

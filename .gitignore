@@ -1,0 +1,6 @@
+dist/
+screenshot.png
+*.zip
+__pycache__/
+*.pyc
+.DS_Store

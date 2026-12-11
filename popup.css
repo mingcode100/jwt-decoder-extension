@@ -1,0 +1,303 @@
+:root {
+  --bg: #f6f7f9;
+  --surface: #ffffff;
+  --line: #dfe3e8;
+  --text: #16181d;
+  --muted: #68707d;
+  --accent: #2563eb;
+  --ok: #0f7b46;
+  --ok-bg: #e6f5ec;
+  --warn: #9a5b00;
+  --warn-bg: #fdf1dc;
+  --bad: #b42318;
+  --bad-bg: #fdeceb;
+  --code-bg: #f2f4f7;
+  --mono: ui-monospace, "SFMono-Regular", "Cascadia Mono", Consolas, "Liberation Mono", monospace;
+  --sans: system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #15171c;
+    --surface: #1c1f26;
+    --line: #2c313b;
+    --text: #e6e9ef;
+    --muted: #98a1b0;
+    --accent: #6ea8ff;
+    --ok: #5ad18f;
+    --ok-bg: #17301f;
+    --warn: #e8b458;
+    --warn-bg: #33270f;
+    --bad: #ff8a7a;
+    --bad-bg: #3a1a17;
+    --code-bg: #222630;
+  }
+}
+
+* { box-sizing: border-box; }
+
+/* 作者样式里的 display 会盖掉 hidden 属性，这里统一兜住 */
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  width: 460px;
+  /* 出现纵向滚动条时视口变窄，限制在 100% 以免挤出横向滚动条 */
+  max-width: 100%;
+  max-height: 600px;
+  overflow-y: auto;
+  background: var(--bg);
+  color: var(--text);
+  font: 13px/1.5 var(--sans);
+}
+
+.composer {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  padding: 8px 10px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+}
+
+/* 解析成功后输入区收成一行摘要，把高度让给结果 */
+.composer-summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.composer-text {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--muted);
+  font: 12px/1.5 var(--mono);
+}
+
+.composer.collapsed { padding: 4px 10px; }
+.composer.collapsed textarea,
+.composer.collapsed .composer-actions { display: none; }
+.composer:not(.collapsed) .composer-summary { display: none; }
+
+textarea,
+input[type="text"] {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  padding: 7px 9px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--text);
+  font: 12px/1.5 var(--mono);
+  resize: vertical;
+}
+
+textarea:focus,
+input[type="text"]:focus,
+button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -1px;
+}
+
+.composer-actions,
+.panel-tools {
+  display: flex;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+button {
+  padding: 5px 12px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+}
+
+button:hover { border-color: var(--accent); color: var(--accent); }
+button:active { transform: translateY(1px); }
+button.ghost { border-color: transparent; background: transparent; color: var(--muted); }
+button.ghost:hover { border-color: var(--line); }
+
+.composer-actions #clear { margin-left: auto; }
+
+.token-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 10px 10px 0;
+  list-style: none;
+}
+
+.token-list button {
+  max-width: 100%;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font: 11px/1.6 var(--mono);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.token-list button[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #fff;
+}
+
+.error {
+  margin: 10px;
+  padding: 8px 10px;
+  border-radius: 6px;
+  background: var(--bad-bg);
+  color: var(--bad);
+}
+
+main { padding: 10px; display: grid; gap: 8px; }
+
+/* 状态压成一行：有效期最重要，排最前；签发方过长时省略号截断 */
+.status {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.badge {
+  flex: none;
+  max-width: 100%;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--code-bg);
+  color: var(--muted);
+  font: 11px/1.6 var(--mono);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.badge.plain {
+  flex: 0 1 auto;
+  min-width: 0;
+  font-family: var(--sans);
+}
+
+.badge.ok { background: var(--ok-bg); color: var(--ok); }
+.badge.warn { background: var(--warn-bg); color: var(--warn); }
+.badge.bad { background: var(--bad-bg); color: var(--bad); }
+.badge.plain { font-family: var(--sans); }
+
+.panel {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  overflow: hidden;
+}
+
+.panel-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  border-bottom: 1px solid var(--line);
+}
+
+.panel-head h2 {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+
+.panel-head .copy,
+.panel-head .ghost { padding: 2px 8px; font-size: 12px; }
+.panel-head .copy { margin-left: 0; }
+
+.panel-tools { margin: 0 0 0 auto; display: flex; gap: 6px; }
+.panel-tools .copy { margin-left: 0; }
+
+.meta { margin-left: auto; color: var(--muted); font: 11px var(--mono); white-space: nowrap; }
+.panel-tools + .meta,
+.meta + .ghost { margin-left: 0; }
+
+.verdict { color: var(--muted); font-size: 12px; white-space: nowrap; }
+.verdict.ok { color: var(--ok); }
+.verdict.bad { color: var(--bad); }
+.verdict.warn { color: var(--warn); }
+
+.code {
+  margin: 0;
+  padding: 8px 10px;
+  background: var(--code-bg);
+  font: 12px/1.55 var(--mono);
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+
+.claims {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+}
+
+.claims th,
+.claims td {
+  padding: 5px 10px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+
+.claims tr:last-child td { border-bottom: 0; }
+
+.claims th {
+  width: 96px;
+  color: var(--muted);
+  font: 12px var(--mono);
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.claims td.value {
+  font: 12px/1.5 var(--mono);
+  overflow-wrap: anywhere;
+}
+
+.claims .note {
+  display: block;
+  margin-top: 1px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.claims .note .rel { margin-right: 8px; color: var(--accent); }
+.claims td.note .rel { display: block; }
+.claims td.note .abs { font-family: var(--mono); }
+
+.verify {
+  display: flex;
+  gap: 6px;
+  padding: 8px 10px;
+  border-top: 1px solid var(--line);
+}
+
+.verify button { flex: none; white-space: nowrap; }
+
+.verify-result {
+  margin: 0;
+  padding: 0 10px 8px;
+  font-size: 12px;
+}
+
+.verify-result.ok { color: var(--ok); }
+.verify-result.bad { color: var(--bad); }
+.verify-result.warn { color: var(--warn); }

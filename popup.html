@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>JWT 解析器</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <section class="composer" id="composer">
+    <div class="composer-summary" id="composer-summary" hidden>
+      <span id="composer-text" class="composer-text"></span>
+      <button type="button" id="edit" class="ghost">编辑</button>
+    </div>
+    <textarea id="input" rows="3" spellcheck="false" autocomplete="off"
+      placeholder="粘贴 JWT，或整段接口响应 / 日志 / curl 命令"></textarea>
+    <div class="composer-actions">
+      <button type="button" id="paste">粘贴</button>
+      <button type="button" id="scan">从页面抓取</button>
+      <button type="button" id="clear" class="ghost">清空</button>
+    </div>
+  </section>
+
+  <ul id="token-list" class="token-list" hidden></ul>
+
+  <p id="error" class="error" hidden></p>
+
+  <main id="result" hidden>
+    <div id="status" class="status"></div>
+
+    <section class="panel">
+      <header class="panel-head">
+        <h2>Header</h2>
+        <span id="header-meta" class="meta"></span>
+        <button type="button" class="ghost toggle" id="toggle-header" aria-expanded="false">展开</button>
+        <button type="button" class="copy" data-copy="header">复制</button>
+      </header>
+      <pre id="header-json" class="code" hidden></pre>
+    </section>
+
+    <section class="panel">
+      <header class="panel-head">
+        <h2>Payload</h2>
+        <div class="panel-tools">
+          <button type="button" id="toggle-view" class="ghost">JSON</button>
+          <button type="button" class="copy" data-copy="payload">复制</button>
+        </div>
+      </header>
+      <table id="claims" class="claims">
+        <tbody></tbody>
+      </table>
+      <pre id="payload-json" class="code" hidden></pre>
+    </section>
+
+    <section class="panel">
+      <header class="panel-head">
+        <h2>签名</h2>
+        <span id="sig-verdict" class="verdict"></span>
+        <span id="sig-meta" class="meta"></span>
+        <button type="button" class="ghost toggle" id="toggle-signature" aria-expanded="false">展开</button>
+        <button type="button" class="copy" data-copy="signature">复制</button>
+      </header>
+      <div id="signature-body" hidden>
+        <pre id="signature" class="code wrap"></pre>
+        <div class="verify">
+          <input type="text" id="secret" spellcheck="false" autocomplete="off" placeholder="HMAC 密钥（HS256 / HS384 / HS512）">
+          <button type="button" id="verify">校验</button>
+        </div>
+        <p id="verify-result" class="verify-result" hidden></p>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>
